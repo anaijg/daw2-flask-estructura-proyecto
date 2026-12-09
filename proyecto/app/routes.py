@@ -12,5 +12,5 @@ def index():
 def login():
     # ojo, aquí tenemos que importarle la clase con las variables del formulario
     # creamos el objeto 
-    formulario = LoginForm()
-    return render_template('login.html', form=formulario)
+    form = LoginForm()
+    return render_template('login.html', form=form)
