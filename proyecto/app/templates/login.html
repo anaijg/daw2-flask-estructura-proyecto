@@ -1,18 +1,44 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {# esta plantilla hereda de base.html, por eso ya trae el navbar y los estilos/JS de bootstrap #}
 
-{% block content %}
-<form>
-    {{ form.hidden_tag() }}
-    <div class="mb-3">
-        {{form.username.label}} {{form.username(size=32)}}
-    </div>
-    <div class="mb-3">
-        {{form.password.label}} {{form.password(size=32)}}
-    </div>
-    <div class="mb-3 form-check">
-        {{ form.remember_me()}} {{form.remember_me.label}}
-    </div>
-    {{ form.submit() }}
-</form>
+{% block content %} {# todo lo de aquí dentro se inserta en el bloque "content" que base.html deja reservado #}
+<div class="container"> {# contenedor centrado de bootstrap, con márgenes laterales automáticos #}
+    <div class="row justify-content-center mt-5"> {# fila que centra horizontalmente su contenido (justify-content-center) y le añade margen superior (mt-5) #}
+        <div class="col-12 col-md-6 col-lg-4"> {# columna responsive: ocupa todo el ancho en móvil (col-12), la mitad en pantallas medianas (col-md-6) y un tercio en pantallas grandes (col-lg-4), para que el formulario no quede demasiado ancho #}
+            <div class="card shadow-sm"> {# tarjeta de bootstrap con una sombra suave para destacar el formulario del fondo #}
+                <div class="card-body"> {# zona de contenido interior de la tarjeta, con el padding que aplica bootstrap por defecto #}
+                    <h1 class="card-title text-center mb-4">Iniciar sesión</h1> {# título centrado con margen inferior #}
+                    <form method="POST" novalidate> {# method="POST" es imprescindible: sin él el formulario se enviaría por GET y la vista login() nunca recibiría los datos. novalidate desactiva la validación del navegador para que se muestren los mensajes de error de WTForms en su lugar #}
+                        {{ form.hidden_tag() }} {# campo oculto con el token CSRF que genera Flask-WTF para proteger el formulario #}
 
+                        <div class="mb-3"> {# mb-3 añade margen inferior para separar cada campo del siguiente #}
+                            {{ form.username.label(class="form-label") }} {# etiqueta "Usuario" con la clase de bootstrap para etiquetas de formulario #}
+                            {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else "")) }}
+                            {# form-control es la clase de bootstrap para los campos de texto.
+                               Si el campo tiene errores de validación (form.username.errors no está vacío),
+                               se le añade también "is-invalid", que pinta el borde en rojo #}
+                            {% for error in form.username.errors %}
+                                <div class="invalid-feedback">{{ error }}</div> {# mensaje de error de WTForms; solo se ve si el campo tiene la clase "is-invalid" #}
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form.password.label(class="form-label") }} {# mismo patrón que el campo username, aplicado a la contraseña #}
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+                            {% for error in form.password.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3 form-check"> {# form-check agrupa visualmente un checkbox con su etiqueta #}
+                            {{ form.remember_me(class="form-check-input") }} {# form-check-input: clase de bootstrap para el propio checkbox #}
+                            {{ form.remember_me.label(class="form-check-label") }} {# form-check-label: clase de bootstrap para el texto que acompaña al checkbox #}
+                        </div>
+
+                        {{ form.submit(class="btn btn-primary w-100") }} {# botón de envío: btn btn-primary le da el color de bootstrap, w-100 hace que ocupe todo el ancho de la tarjeta #}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
