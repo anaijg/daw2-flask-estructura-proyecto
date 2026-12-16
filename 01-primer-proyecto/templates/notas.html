@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Notas{% endblock %}
+
+{% block content %}
+<h1>Mis notas</h1>
+<p>Tengo {{ modulos | length }} módulos.</p>
+
+<table class="table">
+    <tr>
+        <th>N.º</th>
+        <th>Módulo</th>
+        <th>Nota</th>
+        <th>Resultado</th>
+    </tr>
+    {% for modulo in modulos %}
+    <tr>
+        <td>{{ loop.index }}</td> <!--loop.index es como la i, la variable del bucle-->
+        <td>{{ modulo.nombre }}</td>
+        <td>{{ modulo.nota }}</td>
+        <td>
+            {% if modulo.nota >= 5 %}
+                <span class="badge text-bg-success">Aprobado</span>
+            {% else %}
+                <span class="badge text-bg-danger">Suspenso</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No hay notas todavía.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

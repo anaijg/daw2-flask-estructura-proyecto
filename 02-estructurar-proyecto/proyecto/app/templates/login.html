@@ -1,0 +1,14 @@
+{% extends "base.html" %} <!-- Extiende la plantilla base.html -->
+
+{% block content %} <!-- Inicio del bloque de contenido -->
+<!-- Contenido específico de la página principal -->
+
+<h1>Iniciar sesión</h1>
+<form method="POST" action="">
+    {{ form.hidden_tag() }} <!-- Campo oculto para protección CSRF -->
+    <p>{{ form.username.label }}<br/>{{ form.username(size=32) }}</p>
+    <p>{{ form.password.label }}<br/>{{ form.password(size=32) }}</p>
+    <p>{{ form.remember_me() }} {{ form.remember_me.label }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %} <!-- Fin del bloque de contenido -->

@@ -1,29 +1,33 @@
-# importamos la clase Flask que está en el paquete flask (después de instalar flask)
-from flask import Flask
-# para cargar los ficheros de template tenemos que importar esto:
-from flask import render_template
-# para utilizar bootstrap tenemos que importarlo (después de instalar bootstrap-flask)
+from flask import Flask, render_template
 from flask_bootstrap import Bootstrap5
 
-app = Flask(__name__) # creamos una instancia de Flask pasándole el módulo actual
-# tras instalar bootstrap-flask e importarlo, creamos un objeto bootstrap
-bootstrap = Bootstrap5(app)
+app = Flask(__name__)
+bootstrap = Bootstrap5(app)  # conectamos Bootstrap 5 con nuestra aplicación
 
-#creamos las rutas
 @app.route('/')
 @app.route('/home')
-def home(): 
+def home():
     return render_template('index.html')
 
-# cómo ponemos una ruta parametrizada (en esta caso el parámetro es username, sera una ruta diferente según el nombre de usuario)
+# Ruta con parámetro: /user/ana, /user/pepe...
 @app.route('/user/<username>')
 def user(username):
     return render_template('user.html', username=username)
 
+# Pasamos una lista de diccionarios para recorrerla en la plantilla
+@app.route('/notas')
+def notas():
+    modulos = [
+        {'nombre': 'Redes', 'nota': 8},
+        {'nombre': 'Bases de datos', 'nota': 4},
+        {'nombre': 'Programación', 'nota': 9},
+    ]
+    return render_template('notas.html', modulos=modulos)
+
+# Se ejecuta cuando la URL pedida no existe
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template('404.html'), 404
-
 
 if __name__ == '__main__':
     app.run(debug=True)
